@@ -1,22 +1,18 @@
 class Toukan < Formula
   desc "Markdown → Notion sync CLI"
-  homepage "https://github.com/bon-clevique/Toukan"
-  version "2.3.2"
+  homepage "https://clevique.app/en/products/toukan/"
+  url "https://github.com/bon-clevique/homebrew-tap/releases/download/cli-v2.4.0/toukan-v2.4.0-darwin-arm64.tar.gz"
+  version "2.4.0"
+  sha256 "49e18461fa0c6d11b6b645b3b3d9c9f3cdb8a62d849e8b7495dd60a11ae3b880"
   license "MIT"
 
-  on_arm do
-    url "https://github.com/bon-clevique/homebrew-tap/releases/download/cli-v2.3.2/toukan-v2.3.2-darwin-arm64.tar.gz"
-    sha256 "f425d4790d817ba303dae03772d34cc895b8a8ad5458b43f7628d74e58a3c91a"
-  end
-
-  on_intel do
-    url "https://github.com/bon-clevique/homebrew-tap/releases/download/cli-v2.3.2/toukan-v2.3.2-darwin-x86_64.tar.gz"
-    sha256 "a6eb1330749f817db9d9d1a3e3ea1b9ed6ecce00e4a612a475bd5e7908c8b202"
-  end
+  depends_on arch: :arm64
+  depends_on macos: :golden_gate
 
   def install
     bin.install "toukan"
     (share/"toukan").install "toukan-claude.md"
+    (share/"toukan/skills").install "toukan-sync"
 
     output = Utils.safe_popen_read(bin/"toukan", "--generate-completion-script", "zsh")
     (zsh_completion/"_toukan").write output
@@ -29,5 +25,7 @@ class Toukan < Formula
   test do
     assert_match "Markdown", shell_output("#{bin}/toukan --help")
     assert_match version.to_s, shell_output("#{bin}/toukan --version")
+    assert_path_exists share/"toukan/skills/toukan-sync/SKILL.md"
+    assert_path_exists share/"toukan/skills/toukan-sync/references/runbook.md"
   end
 end
