@@ -1,7 +1,7 @@
 class Toukan < Formula
   desc "Markdown → Notion sync CLI"
   homepage "https://clevique.app/en/products/toukan/"
-  url "https://github.com/bon-clevique/homebrew-tap/releases/download/cli-v2.4.0/toukan-v2.4.0-darwin-arm64.tar.gz"
+  url "https://github.com/Teebon/homebrew-tap/releases/download/cli-v2.4.0/toukan-v2.4.0-darwin-arm64.tar.gz"
   version "2.4.0"
   sha256 "49e18461fa0c6d11b6b645b3b3d9c9f3cdb8a62d849e8b7495dd60a11ae3b880"
   license "MIT"
