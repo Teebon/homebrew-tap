@@ -1,11 +1,11 @@
 # homebrew-tap
 
-Homebrew formulae for [Toukan](https://github.com/bon-clevique/Toukan) — Markdown → Notion sync CLI.
+Homebrew formulae for [Toukan](https://github.com/Teebon/Toukan) — Markdown → Notion sync CLI.
 
 ## Install
 
 ```bash
-brew install bon-clevique/tap/toukan
+brew install teebon/tap/toukan
 ```
 
 ## Usage
@@ -43,7 +43,7 @@ brew upgrade toukan
 
 ```bash
 brew uninstall toukan
-brew untap bon-clevique/tap
+brew untap teebon/tap
 ```
 
 ## Supported Architectures
@@ -69,7 +69,7 @@ toukan --generate-completion-script fish > ~/.config/fish/completions/toukan.fis
 Track architecture-specific download counts to inform future support decisions:
 
 ```bash
-gh api repos/bon-clevique/homebrew-tap/releases/latest --jq '.assets[] | {name, download_count}'
+gh api repos/Teebon/homebrew-tap/releases/latest --jq '.assets[] | {name, download_count}'
 ```
 
 ## Troubleshooting
@@ -90,7 +90,7 @@ Verify your data source ID in the Notion API settings. The ID should be from `ht
 
 ### Formula update issues
 ```bash
-brew untap bon-clevique/tap
-brew tap bon-clevique/tap
+brew untap teebon/tap
+brew tap teebon/tap
 brew install toukan
 ```
