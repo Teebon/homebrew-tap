@@ -4,6 +4,8 @@ Homebrew formulae for [Toukan](https://github.com/Teebon/Toukan) — Markdown �
 
 ## Install
 
+Toukan CLI 2.4.0 requires an Apple silicon Mac running macOS 27 or later.
+
 ```bash
 brew install teebon/tap/toukan
 ```
@@ -50,8 +52,7 @@ brew untap teebon/tap
 
 | Architecture | Status |
 |---|---|
-| Apple Silicon (arm64) | ✅ Supported |
-| Intel (x86_64) | ✅ Supported |
+| Apple silicon (arm64) | Supported |
 
 ## Shell Completions
 
@@ -82,7 +83,7 @@ toukan config set notion-token
 ```
 Or use an environment variable:
 ```bash
-export TOUKAN_TOKEN=your-token-here
+export TOUKAN_TOKEN=<redacted>
 ```
 
 ### `Error: Data source not found`
