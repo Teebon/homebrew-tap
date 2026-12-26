@@ -4,6 +4,8 @@ Homebrew formulae for [Toukan](https://github.com/Teebon/Toukan) — Markdown �
 
 ## Install
 
+Toukan CLI 2.4.0 requires an Apple silicon Mac running macOS 27 or later.
+
 ```bash
 brew install teebon/tap/toukan
 ```
@@ -14,8 +16,9 @@ brew install teebon/tap/toukan
 # Set up Notion API token
 toukan config set notion-token
 
-# Add a sync target
-toukan add ~/notes --data-source <your-data-source-id>
+# Add a sync target (replace the placeholder with your Notion data source ID)
+DATA_SOURCE_ID='YOUR_DATA_SOURCE_ID'
+toukan add ~/notes --data-source "$DATA_SOURCE_ID"
 
 # View configured targets
 toukan list
@@ -24,7 +27,7 @@ toukan list
 toukan sync
 
 # Watch for new files
-toukan watch ~/notes --data-source <id>
+toukan watch ~/notes --data-source "$DATA_SOURCE_ID"
 
 # Check status
 toukan status
@@ -50,8 +53,7 @@ brew untap teebon/tap
 
 | Architecture | Status |
 |---|---|
-| Apple Silicon (arm64) | ✅ Supported |
-| Intel (x86_64) | ✅ Supported |
+| Apple silicon (arm64) | Supported |
 
 ## Shell Completions
 
@@ -80,9 +82,9 @@ Set your token:
 toukan config set notion-token
 # Enter token interactively
 ```
-Or use an environment variable:
+Or use an environment variable (replace the placeholder with your own token):
 ```bash
-export TOUKAN_TOKEN=your-token-here
+export TOUKAN_TOKEN='YOUR_NOTION_TOKEN'
 ```
 
 ### `Error: Data source not found`
