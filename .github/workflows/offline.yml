@@ -1,0 +1,33 @@
+name: Formula metadata
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Formula metadata
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Run offline checks
+        run: python3 -I ci/check_formula.py
+      - name: Verify rejection of an inconsistent fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$(mktemp -d)"
+          cp -R ci "$fixture/"
+          mkdir -p "$fixture/Formula"
+          sed 's/:arm64/:x86_64/' Formula/toukan.rb > "$fixture/Formula/toukan.rb"
+          if cmp -s Formula/toukan.rb "$fixture/Formula/toukan.rb"; then exit 1; fi
+          cd "$fixture"
+          if python3 -I ci/check_formula.py > result.log 2>&1; then
+            echo "Unexpected success on invalid input"
+            exit 1
+          fi
+          grep -Fq 'inconsistent depends_on arch' result.log
+          echo "Invalid fixture rejected"
